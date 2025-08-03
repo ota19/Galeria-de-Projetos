@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeria de Projetos</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="IMGS/Logo redimensionada.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header id="header">
+        <div class="interface">
+            <div class="logo">
+                <a href="../index.html">
+                    <img class="img-logo" src="IMGS/Logo redimensionada.png" alt="LOGO">
+                </a>
+            </div><!--Logo-->
+
+            <nav class="menu-desktop">
+                <ul>
+                    <li><a href="../index.html">Inicio</a></li>
+                    <li><a href="../index.html#especialidades">Especialidades</a></li>
+                    <li><a href="../index.html#portfolio">Projetos</a></li>
+                    <li><a href="../index.html#sobre">Sobre</a></li>
+                </ul>
+            </nav>
+
+            
+
+            <div class="btn-contato">
+                <a href="../index.html#formulario">
+                    <button>Contato</button>
+                </a>
+            </div><!--Botão Contato-->
+
+            <div class="overlay-menu" id="overlay-menu"></div>
+        </div><!--Interface-->
+    </header>
+    <section class="galeria" id="portfolio">
+        <h2>Galeria de <span>Projetos:</span></h2>
+
+        <div class="carousel-container">
+            <div class="carousel" id="carousel">
+                <div class="carousel-slide" style="background-image: url('IMGS/Projetos/EstanteViva.png')"></div>
+                <div class="carousel-slide" style="background-image: url('IMGS/Projetos/PrbPlus.png')"></div>
+                <div class="carousel-slide" style="background-image: url('IMGS/Projetos/PrbZone.png')"></div>
+            </div>
+            <div class="carousel-buttons">
+                <button onclick="moveSlide(-1)">&#10094;</button>
+                <button onclick="moveSlide(1)">&#10095;</button>
+            </div>
+            <div class="carousel-dots" id="carousel-dots"></div>
+        </div>
+
+        <div class="grid-projetos">
+            <div class="card-projeto"><img src="IMGS/Projetos/Infor.png" alt="Logo Informática"></div>
+            <div class="card-projeto"><img src="IMGS/Projetos/Coruja.png" alt="Arte Terceirão"></div>
+            <div class="card-projeto"><img src="IMGS/Projetos/CamisaInfor.png" alt="Camisa Infor"></div>
+            <div class="card-projeto"><img src="IMGS/Projetos/SocialMediaINFOR.png" alt="Dia do Tecnico"></div>
+            <div class="card-projeto"><img src="IMGS/Projetos/PostInstaInfot.png" alt="Logo Informática"></div>
+
+            <div class="card-projeto"><img src="IMGS/Projetos/LogoGincanaMat.png" alt="Logo GinMat"></div>
+            <div class="card-projeto"><img src="IMGS/Projetos/LogoProjeto.png" alt="Logo Feira"></div>
+            <div class="card-projeto"><img src="IMGS/Projetos/LogoPrbCast.png" alt="Logo PrbCast"></div>
+            <div class="card-projeto"><img src="IMGS/Projetos/LogoPrbZone.png" alt="Logo PrbZone"></div>
+            <div class="card-projeto"><img src="IMGS/Projetos/LogoProjetoSocial.png" alt="Logo ProjetoSocial"></div>
+
+            <div class="card-projeto"><img src="IMGS/Projetos/SocialM.png" alt="Logo GinMat"></div>
+            <div class="card-projeto"><img src="IMGS/Projetos/SocialMSushi.png" alt="Logo Feira"></div>
+            <div class="card-projeto"><img src="IMGS/Projetos/SocialMediaInfen.png" alt="Logo PrbCast"></div>
+            <div class="card-projeto"><img src="IMGS/Projetos/SocialMediaPB.png" alt="Logo PrbZone"></div>
+            <div class="card-projeto"><img src="IMGS/Projetos/SocialMINFor.png" alt="Logo ProjetoSocial"></div>
+        </div>
+    </section>
+
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <span class="modal-close" id="modal-close">&times;</span>
+            <img id="modal-img" src="" alt="Projeto Expandido">
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('modal');
+        const modalImg = document.getElementById('modal-img');
+        const closeModal = document.getElementById('modal-close');
+
+        document.querySelectorAll('.card-projeto img').forEach(img => {
+            img.addEventListener('click', () => {
+                modalImg.src = img.src;
+                modal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        closeModal.addEventListener('click', () => {
+            modal.style.display = 'none';
+            modalImg.src = '';
+            document.body.style.overflow = 'auto';
+        });
+
+        window.addEventListener('click', e => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+                modalImg.src = '';
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        let slideIndex = 0;
+        const carousel = document.getElementById('carousel');
+        const totalSlides = carousel.children.length;
+        const dotsContainer = document.getElementById('carousel-dots');
+
+        function updateDots() {
+            dotsContainer.innerHTML = '';
+            for (let i = 0; i < totalSlides; i++) {
+                const dot = document.createElement('span');
+                dot.classList.add('carousel-dot');
+                if (i === slideIndex) dot.classList.add('active');
+                dot.addEventListener('click', () => {
+                    slideIndex = i;
+                    updateCarousel();
+                });
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        function updateCarousel() {
+            carousel.style.transform = `translateX(-${slideIndex * 100}%)`;
+            updateDots();
+        }
+
+        function moveSlide(direction) {
+            slideIndex = (slideIndex + direction + totalSlides) % totalSlides;
+            updateCarousel();
+        }
+
+        updateCarousel();
+
+
+    </script>
+</body>
+
+</html>
